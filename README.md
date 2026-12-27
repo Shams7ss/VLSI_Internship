@@ -42,4 +42,4 @@ Simulation waveforms were generated and examined using GTKWave.
 
 ## Author
 
-B.Tech Student - Electronics and Communication Engineering
+SHAMS TABREZ
