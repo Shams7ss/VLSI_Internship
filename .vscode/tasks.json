@@ -1,0 +1,21 @@
+
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Run Current Verilog Project",
+            "type": "shell",
+            "command": "bash",
+            "args": [
+                "-lc",
+                "tb='${file}'; dir=$(dirname \"$tb\"); name=$(basename \"$tb\" _tb.v); cd \"$dir\" && iverilog -o \"${name}_sim\" \"${name}.v\" \"${name}_tb.v\" && vvp \"${name}_sim\" && gtkwave \"${name}.vcd\""
+            ],
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "problemMatcher": []
+        }
+    ]
+}
+

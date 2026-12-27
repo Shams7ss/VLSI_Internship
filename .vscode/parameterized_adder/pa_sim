@@ -1,0 +1,150 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x104ca0d60 .scope module, "parameterized_adder_tb" "parameterized_adder_tb" 2 3;
+ .timescale -9 -12;
+v0x7b24c50c80_0 .var "A4", 3 0;
+v0x7b24c50d20_0 .var "A8", 7 0;
+v0x7b24c50dc0_0 .var "B4", 3 0;
+v0x7b24c50e60_0 .var "B8", 7 0;
+v0x7b24c50f00_0 .var "Cin4", 0 0;
+v0x7b24c50fa0_0 .var "Cin8", 0 0;
+v0x7b24c51040_0 .net "Cout4", 0 0, L_0x104ca9250;  1 drivers
+v0x7b24c510e0_0 .net "Cout8", 0 0, L_0x7b250680a0;  1 drivers
+v0x7b24c51180_0 .net "Sum4", 3 0, L_0x104ca92f0;  1 drivers
+v0x7b24c51220_0 .net "Sum8", 7 0, L_0x7b25068140;  1 drivers
+S_0x104c9e2c0 .scope module, "ADDER4" "parameterized_adder" 2 13, 3 2 0, S_0x104ca0d60;
+ .timescale 0 0;
+    .port_info 0 /INPUT 4 "A";
+    .port_info 1 /INPUT 4 "B";
+    .port_info 2 /INPUT 1 "Cin";
+    .port_info 3 /OUTPUT 4 "Sum";
+    .port_info 4 /OUTPUT 1 "Cout";
+P_0x7b2505c140 .param/l "N" 0 3 2, +C4<00000000000000000000000000000100>;
+v0x104c9e4e0_0 .net "A", 3 0, v0x7b24c50c80_0;  1 drivers
+v0x104ca8d10_0 .net "B", 3 0, v0x7b24c50dc0_0;  1 drivers
+v0x104ca8db0_0 .net "Cin", 0 0, v0x7b24c50f00_0;  1 drivers
+v0x104ca8e50_0 .net "Cout", 0 0, L_0x104ca9250;  alias, 1 drivers
+v0x104ca8ef0_0 .net "Sum", 3 0, L_0x104ca92f0;  alias, 1 drivers
+L_0x7b24854058 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x104ca8f90_0 .net *"_ivl_10", 0 0, L_0x7b24854058;  1 drivers
+v0x7b24c50000_0 .net *"_ivl_11", 4 0, L_0x104ca9390;  1 drivers
+v0x7b24c500a0_0 .net *"_ivl_13", 4 0, L_0x7b24c51400;  1 drivers
+L_0x7b248540a0 .functor BUFT 1, C4<0000>, C4<0>, C4<0>, C4<0>;
+v0x7b24c50140_0 .net *"_ivl_16", 3 0, L_0x7b248540a0;  1 drivers
+v0x7b24c501e0_0 .net *"_ivl_17", 4 0, L_0x7b25068000;  1 drivers
+v0x7b24c50280_0 .net *"_ivl_3", 4 0, L_0x7b24c512c0;  1 drivers
+L_0x7b24854010 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x7b24c50320_0 .net *"_ivl_6", 0 0, L_0x7b24854010;  1 drivers
+v0x7b24c503c0_0 .net *"_ivl_7", 4 0, L_0x7b24c51360;  1 drivers
+L_0x104ca9250 .part L_0x7b25068000, 4, 1;
+L_0x104ca92f0 .part L_0x7b25068000, 0, 4;
+L_0x7b24c512c0 .concat [ 4 1 0 0], v0x7b24c50c80_0, L_0x7b24854010;
+L_0x7b24c51360 .concat [ 4 1 0 0], v0x7b24c50dc0_0, L_0x7b24854058;
+L_0x104ca9390 .arith/sum 5, L_0x7b24c512c0, L_0x7b24c51360;
+L_0x7b24c51400 .concat [ 1 4 0 0], v0x7b24c50f00_0, L_0x7b248540a0;
+L_0x7b25068000 .arith/sum 5, L_0x104ca9390, L_0x7b24c51400;
+S_0x104ca9030 .scope module, "ADDER8" "parameterized_adder" 2 14, 3 2 0, S_0x104ca0d60;
+ .timescale 0 0;
+    .port_info 0 /INPUT 8 "A";
+    .port_info 1 /INPUT 8 "B";
+    .port_info 2 /INPUT 1 "Cin";
+    .port_info 3 /OUTPUT 8 "Sum";
+    .port_info 4 /OUTPUT 1 "Cout";
+P_0x7b2505c180 .param/l "N" 0 3 2, +C4<00000000000000000000000000001000>;
+v0x7b24c50460_0 .net "A", 7 0, v0x7b24c50d20_0;  1 drivers
+v0x7b24c50500_0 .net "B", 7 0, v0x7b24c50e60_0;  1 drivers
+v0x7b24c505a0_0 .net "Cin", 0 0, v0x7b24c50fa0_0;  1 drivers
+v0x7b24c50640_0 .net "Cout", 0 0, L_0x7b250680a0;  alias, 1 drivers
+v0x7b24c506e0_0 .net "Sum", 7 0, L_0x7b25068140;  alias, 1 drivers
+L_0x7b24854130 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x7b24c50780_0 .net *"_ivl_10", 0 0, L_0x7b24854130;  1 drivers
+v0x7b24c50820_0 .net *"_ivl_11", 8 0, L_0x7b250681e0;  1 drivers
+v0x7b24c508c0_0 .net *"_ivl_13", 8 0, L_0x7b24c515e0;  1 drivers
+L_0x7b24854178 .functor BUFT 1, C4<00000000>, C4<0>, C4<0>, C4<0>;
+v0x7b24c50960_0 .net *"_ivl_16", 7 0, L_0x7b24854178;  1 drivers
+v0x7b24c50a00_0 .net *"_ivl_17", 8 0, L_0x7b25068280;  1 drivers
+v0x7b24c50aa0_0 .net *"_ivl_3", 8 0, L_0x7b24c514a0;  1 drivers
+L_0x7b248540e8 .functor BUFT 1, C4<0>, C4<0>, C4<0>, C4<0>;
+v0x7b24c50b40_0 .net *"_ivl_6", 0 0, L_0x7b248540e8;  1 drivers
+v0x7b24c50be0_0 .net *"_ivl_7", 8 0, L_0x7b24c51540;  1 drivers
+L_0x7b250680a0 .part L_0x7b25068280, 8, 1;
+L_0x7b25068140 .part L_0x7b25068280, 0, 8;
+L_0x7b24c514a0 .concat [ 8 1 0 0], v0x7b24c50d20_0, L_0x7b248540e8;
+L_0x7b24c51540 .concat [ 8 1 0 0], v0x7b24c50e60_0, L_0x7b24854130;
+L_0x7b250681e0 .arith/sum 9, L_0x7b24c514a0, L_0x7b24c51540;
+L_0x7b24c515e0 .concat [ 1 8 0 0], v0x7b24c50fa0_0, L_0x7b24854178;
+L_0x7b25068280 .arith/sum 9, L_0x7b250681e0, L_0x7b24c515e0;
+    .scope S_0x104ca0d60;
+T_0 ;
+    %vpi_call 2 17 "$dumpfile", "parameterized_adder.vcd" {0 0 0};
+    %vpi_call 2 18 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x104ca0d60 {0 0 0};
+    %vpi_call 2 19 "$display", "4-BIT ADDER" {0 0 0};
+    %vpi_call 2 20 "$monitor", "A4=%b B4=%b Cin4=%b | Cout4=%b Sum4=%b || A8=%b B8=%b Cin8=%b | Cout8=%b Sum8=%b", v0x7b24c50c80_0, v0x7b24c50dc0_0, v0x7b24c50f00_0, v0x7b24c51040_0, v0x7b24c51180_0, v0x7b24c50d20_0, v0x7b24c50e60_0, v0x7b24c50fa0_0, v0x7b24c510e0_0, v0x7b24c51220_0 {0 0 0};
+    %pushi/vec4 9, 0, 4;
+    %store/vec4 v0x7b24c50c80_0, 0, 4;
+    %pushi/vec4 6, 0, 4;
+    %store/vec4 v0x7b24c50dc0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x7b24c50f00_0, 0, 1;
+    %pushi/vec4 100, 0, 8;
+    %store/vec4 v0x7b24c50d20_0, 0, 8;
+    %pushi/vec4 50, 0, 8;
+    %store/vec4 v0x7b24c50e60_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x7b24c50fa0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x7b24c50c80_0, 0, 4;
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0x7b24c50dc0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x7b24c50f00_0, 0, 1;
+    %pushi/vec4 255, 0, 8;
+    %store/vec4 v0x7b24c50d20_0, 0, 8;
+    %pushi/vec4 1, 0, 8;
+    %store/vec4 v0x7b24c50e60_0, 0, 8;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x7b24c50fa0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 7, 0, 4;
+    %store/vec4 v0x7b24c50c80_0, 0, 4;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0x7b24c50dc0_0, 0, 4;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x7b24c50f00_0, 0, 1;
+    %pushi/vec4 170, 0, 8;
+    %store/vec4 v0x7b24c50d20_0, 0, 8;
+    %pushi/vec4 85, 0, 8;
+    %store/vec4 v0x7b24c50e60_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x7b24c50fa0_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 10, 0, 4;
+    %store/vec4 v0x7b24c50c80_0, 0, 4;
+    %pushi/vec4 5, 0, 4;
+    %store/vec4 v0x7b24c50dc0_0, 0, 4;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x7b24c50f00_0, 0, 1;
+    %pushi/vec4 120, 0, 8;
+    %store/vec4 v0x7b24c50d20_0, 0, 8;
+    %pushi/vec4 30, 0, 8;
+    %store/vec4 v0x7b24c50e60_0, 0, 8;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x7b24c50fa0_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 33 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "parameterized_adder_tb.v";
+    "parameterized_adder.v";

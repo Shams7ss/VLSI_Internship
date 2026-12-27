@@ -1,0 +1,107 @@
+$date
+	Sat Dec 26 21:10:01 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module parameterized_adder_tb $end
+$var wire 8 ! Sum8 [7:0] $end
+$var wire 4 " Sum4 [3:0] $end
+$var wire 1 # Cout8 $end
+$var wire 1 $ Cout4 $end
+$var reg 4 % A4 [3:0] $end
+$var reg 8 & A8 [7:0] $end
+$var reg 4 ' B4 [3:0] $end
+$var reg 8 ( B8 [7:0] $end
+$var reg 1 ) Cin4 $end
+$var reg 1 * Cin8 $end
+$scope module ADDER4 $end
+$var wire 4 + A [3:0] $end
+$var wire 4 , B [3:0] $end
+$var wire 1 ) Cin $end
+$var wire 4 - Sum [3:0] $end
+$var wire 1 $ Cout $end
+$var parameter 32 . N $end
+$upscope $end
+$scope module ADDER8 $end
+$var wire 8 / A [7:0] $end
+$var wire 8 0 B [7:0] $end
+$var wire 1 * Cin $end
+$var wire 8 1 Sum [7:0] $end
+$var wire 1 # Cout $end
+$var parameter 32 2 N $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+$comment Show the parameter values. $end
+$dumpall
+b1000 2
+b100 .
+$end
+#0
+$dumpvars
+b10010110 1
+b110010 0
+b1100100 /
+b1111 -
+b110 ,
+b1001 +
+0*
+0)
+b110010 (
+b110 '
+b1100100 &
+b1001 %
+0$
+0#
+b1111 "
+b10010110 !
+$end
+#10000
+b0 !
+b0 1
+1#
+b0 "
+b0 -
+1$
+b1 (
+b1 0
+b11111111 &
+b11111111 /
+b1 '
+b1 ,
+b1111 %
+b1111 +
+#20000
+b1111 "
+b1111 -
+0$
+1*
+b1010101 (
+b1010101 0
+b10101010 &
+b10101010 /
+b1000 '
+b1000 ,
+b111 %
+b111 +
+#30000
+b10010111 !
+b10010111 1
+0#
+b0 "
+b0 -
+1$
+b11110 (
+b11110 0
+b1111000 &
+b1111000 /
+1)
+b101 '
+b101 ,
+b1010 %
+b1010 +
+#40000

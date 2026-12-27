@@ -1,0 +1,87 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x105160950 .scope module, "mux4to1_tb" "mux4to1_tb" 2 4;
+ .timescale -9 -12;
+v0x74d5054460_0 .var "a", 3 0;
+v0x74d5054500_0 .var "sel", 1 0;
+v0x74d50545a0_0 .net "y", 0 0, L_0x1051684d0;  1 drivers
+S_0x10515e270 .scope module, "uut" "mux4to1" 2 10, 3 4 0, S_0x105160950;
+ .timescale -9 -12;
+    .port_info 0 /INPUT 4 "a";
+    .port_info 1 /INPUT 2 "sel";
+    .port_info 2 /OUTPUT 1 "y";
+L_0x74d4854010 .functor BUFT 1, C4<00>, C4<0>, C4<0>, C4<0>;
+v0x10515e3f0_0 .net/2u *"_ivl_0", 1 0, L_0x74d4854010;  1 drivers
+v0x10515e490_0 .net *"_ivl_11", 0 0, L_0x105168110;  1 drivers
+L_0x74d48540a0 .functor BUFT 1, C4<10>, C4<0>, C4<0>, C4<0>;
+v0x105167b70_0 .net/2u *"_ivl_12", 1 0, L_0x74d48540a0;  1 drivers
+v0x105167c10_0 .net *"_ivl_14", 0 0, L_0x1051681b0;  1 drivers
+v0x105167cb0_0 .net *"_ivl_17", 0 0, L_0x105168250;  1 drivers
+v0x105167d50_0 .net *"_ivl_19", 0 0, L_0x1051682f0;  1 drivers
+v0x105167df0_0 .net *"_ivl_2", 0 0, L_0x105167f30;  1 drivers
+v0x105167e90_0 .net *"_ivl_20", 0 0, L_0x105168390;  1 drivers
+v0x74d5054000_0 .net *"_ivl_22", 0 0, L_0x105168430;  1 drivers
+v0x74d50540a0_0 .net *"_ivl_5", 0 0, L_0x105167fd0;  1 drivers
+L_0x74d4854058 .functor BUFT 1, C4<01>, C4<0>, C4<0>, C4<0>;
+v0x74d5054140_0 .net/2u *"_ivl_6", 1 0, L_0x74d4854058;  1 drivers
+v0x74d50541e0_0 .net *"_ivl_8", 0 0, L_0x105168070;  1 drivers
+v0x74d5054280_0 .net "a", 3 0, v0x74d5054460_0;  1 drivers
+v0x74d5054320_0 .net "sel", 1 0, v0x74d5054500_0;  1 drivers
+v0x74d50543c0_0 .net "y", 0 0, L_0x1051684d0;  alias, 1 drivers
+L_0x105167f30 .cmp/eq 2, v0x74d5054500_0, L_0x74d4854010;
+L_0x105167fd0 .part v0x74d5054460_0, 0, 1;
+L_0x105168070 .cmp/eq 2, v0x74d5054500_0, L_0x74d4854058;
+L_0x105168110 .part v0x74d5054460_0, 1, 1;
+L_0x1051681b0 .cmp/eq 2, v0x74d5054500_0, L_0x74d48540a0;
+L_0x105168250 .part v0x74d5054460_0, 2, 1;
+L_0x1051682f0 .part v0x74d5054460_0, 3, 1;
+L_0x105168390 .functor MUXZ 1, L_0x1051682f0, L_0x105168250, L_0x1051681b0, C4<>;
+L_0x105168430 .functor MUXZ 1, L_0x105168390, L_0x105168110, L_0x105168070, C4<>;
+L_0x1051684d0 .functor MUXZ 1, L_0x105168430, L_0x105167fd0, L_0x105167f30, C4<>;
+    .scope S_0x105160950;
+T_0 ;
+    %vpi_call 2 18 "$dumpfile", "mux4to1.vcd" {0 0 0};
+    %vpi_call 2 19 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x105160950 {0 0 0};
+    %vpi_call 2 21 "$display", "Time  a     sel   y" {0 0 0};
+    %vpi_call 2 22 "$monitor", "%0t   %b   %b    %b", $time, v0x74d5054460_0, v0x74d5054500_0, v0x74d50545a0_0 {0 0 0};
+    %pushi/vec4 1, 0, 4;
+    %store/vec4 v0x74d5054460_0, 0, 4;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x74d5054500_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 2, 0, 4;
+    %store/vec4 v0x74d5054460_0, 0, 4;
+    %pushi/vec4 1, 0, 2;
+    %store/vec4 v0x74d5054500_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 4, 0, 4;
+    %store/vec4 v0x74d5054460_0, 0, 4;
+    %pushi/vec4 2, 0, 2;
+    %store/vec4 v0x74d5054500_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 8, 0, 4;
+    %store/vec4 v0x74d5054460_0, 0, 4;
+    %pushi/vec4 3, 0, 2;
+    %store/vec4 v0x74d5054500_0, 0, 2;
+    %delay 10000, 0;
+    %pushi/vec4 15, 0, 4;
+    %store/vec4 v0x74d5054460_0, 0, 4;
+    %pushi/vec4 0, 0, 2;
+    %store/vec4 v0x74d5054500_0, 0, 2;
+    %delay 10000, 0;
+    %vpi_call 2 30 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "mux4to1_tb.v";
+    "mux4to1.v";

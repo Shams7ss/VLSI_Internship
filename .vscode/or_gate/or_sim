@@ -1,0 +1,58 @@
+#! /opt/homebrew/Cellar/icarus-verilog/13.0/bin/vvp
+:ivl_version "13.0 (stable)" "(v13_0)";
+:ivl_delay_selection "TYPICAL";
+:vpi_time_precision - 12;
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/system.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_sys.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/vhdl_textio.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/v2005_math.vpi";
+:vpi_module "/opt/homebrew/Cellar/icarus-verilog/13.0/lib/ivl/va_math.vpi";
+S_0x105644e80 .scope module, "or_gate_tb" "or_gate_tb" 2 3;
+ .timescale -9 -12;
+v0x10564a880_0 .var "A", 0 0;
+v0x10564a920_0 .var "B", 0 0;
+v0x10564a9c0_0 .net "Y", 0 0, L_0x1056443f0;  1 drivers
+S_0x105644110 .scope module, "uut" "or_gate" 2 6, 3 2 0, S_0x105644e80;
+ .timescale 0 0;
+    .port_info 0 /INPUT 1 "A";
+    .port_info 1 /INPUT 1 "B";
+    .port_info 2 /OUTPUT 1 "Y";
+L_0x1056443f0 .functor OR 1, v0x10564a880_0, v0x10564a920_0, C4<0>, C4<0>;
+v0x105644290_0 .net "A", 0 0, v0x10564a880_0;  1 drivers
+v0x105644330_0 .net "B", 0 0, v0x10564a920_0;  1 drivers
+v0x10564a7e0_0 .net "Y", 0 0, L_0x1056443f0;  alias, 1 drivers
+    .scope S_0x105644e80;
+T_0 ;
+    %vpi_call 2 8 "$dumpfile", "or_gate.vcd" {0 0 0};
+    %vpi_call 2 9 "$dumpvars", 32'sb00000000000000000000000000000000, S_0x105644e80 {0 0 0};
+    %vpi_call 2 11 "$display", "A B | Y" {0 0 0};
+    %vpi_call 2 12 "$monitor", "%b %b | %b", v0x10564a880_0, v0x10564a920_0, v0x10564a9c0_0 {0 0 0};
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x10564a880_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x10564a920_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x10564a880_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x10564a920_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x10564a880_0, 0, 1;
+    %pushi/vec4 0, 0, 1;
+    %store/vec4 v0x10564a920_0, 0, 1;
+    %delay 10000, 0;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x10564a880_0, 0, 1;
+    %pushi/vec4 1, 0, 1;
+    %store/vec4 v0x10564a920_0, 0, 1;
+    %delay 10000, 0;
+    %vpi_call 2 18 "$finish" {0 0 0};
+    %end;
+    .thread T_0;
+# The file index is used to find the file name in the following table.
+:file_names 4;
+    "N/A";
+    "<interactive>";
+    "or_gate_tb.v";
+    "or_gate.v";
